@@ -48,7 +48,7 @@ public class Shooter {
         }
 
         if (chargeShoot || maintainVelocity){
-            flywheelMotor.setVelocity(1400);
+            flywheelMotor.setVelocity(1375);
             if (chargeShoot) {
                 if ((Math.abs(flywheelMotor.getVelocity() - setVelocity)) <= tolerance) {
                     feederservo.setPower(1.0);
