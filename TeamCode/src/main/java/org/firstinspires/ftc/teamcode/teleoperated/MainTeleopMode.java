@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.teamcode.roadrunner.MecanumDrive;
 import org.firstinspires.ftc.teamcode.roadrunner.PinpointDrive;
 import org.firstinspires.ftc.teamcode.subsystems.Collector;
 import org.firstinspires.ftc.teamcode.subsystems.Robot;
@@ -26,7 +27,7 @@ public class MainTeleopMode extends OpMode {
 
     @Override
     public void loop() {
-        PinpointDrive drive = robot.getDrive();
+        MecanumDrive drive = robot.getDrive();
         Shooter shooter = robot.getShooter();
         Collector collector = robot.getCollector();
 
@@ -61,7 +62,7 @@ public class MainTeleopMode extends OpMode {
         collector.setcollectFlower(gamepad1.left_bumper);
 
         if (gamepad1.start) {
-            drive.pinpoint.resetYaw();
+            drive.lazyImu.get().resetYaw();
         }
 
         shooter.OpModeUpdate();
