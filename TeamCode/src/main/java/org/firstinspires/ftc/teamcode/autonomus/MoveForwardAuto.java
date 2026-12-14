@@ -9,6 +9,7 @@ import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
+import org.firstinspires.ftc.teamcode.roadrunner.MecanumDrive;
 import org.firstinspires.ftc.teamcode.roadrunner.PinpointDrive;
 import org.firstinspires.ftc.teamcode.subsystems.Collector;
 import org.firstinspires.ftc.teamcode.subsystems.Robot;
@@ -35,7 +36,7 @@ public final class MoveForwardAuto extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
         Pose2d startingPose = new Pose2d(60.0,-61.1,Math.toRadians(270));
         robot = new Robot(hardwareMap, startingPose);
-        PinpointDrive drive = robot.getDrive();
+        MecanumDrive drive = robot.getDrive();
         Action traj = drive.actionBuilder(startingPose)
                 .lineToX(10.0)
                 .build();

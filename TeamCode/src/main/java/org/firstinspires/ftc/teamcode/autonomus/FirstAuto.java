@@ -8,6 +8,8 @@ import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.Trajectory;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
+
+import org.firstinspires.ftc.teamcode.roadrunner.MecanumDrive;
 import org.firstinspires.ftc.teamcode.roadrunner.PinpointDrive;
 import org.firstinspires.ftc.teamcode.subsystems.Collector;
 import org.firstinspires.ftc.teamcode.subsystems.Robot;
@@ -23,7 +25,7 @@ public final class FirstAuto extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
         Pose2d startingPose = new Pose2d(-12.5258,-61.1707,Math.toRadians(270));
         robot = new Robot(hardwareMap, startingPose);
-        PinpointDrive drive = robot.getDrive();
+        MecanumDrive drive = robot.getDrive();
         Shooter shooter = robot.getShooter();
         Collector collector = robot.getCollector();
         Action traj = drive.actionBuilder(startingPose)
