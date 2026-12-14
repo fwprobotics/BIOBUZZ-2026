@@ -13,12 +13,15 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 public class Shooter {
     private DcMotorEx flywheelMotor = null;
     private CRServo feederservo = null;
     public boolean chargeShoot;
     public boolean maintainVelocity;
     public boolean runPinwheel;
+    public boolean reverseFeederServo;
     public int setVelocity = 1400;
     public int tolerance = 20;
 
@@ -29,7 +32,7 @@ public class Shooter {
         feederservo.setDirection(CRServo.Direction.REVERSE);
         flywheelMotor.setDirection(DcMotorEx.Direction.FORWARD);
         flywheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        flywheelMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(2.3, 0.25, 0.0, 11.1));
+        flywheelMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(1.9, 0.10, 0.0, 11.1));
     }
 
     public void setChargeShoot(boolean bool){
@@ -43,8 +46,13 @@ public class Shooter {
         this.runPinwheel = bool;
     }
     public void OpModeUpdate() {
+
         if (runPinwheel) {
             feederservo.setPower(1.0);
+        }
+
+        if (reverseFeederServo) {
+            feederservo.setPower(-1.0);
         }
 
         if (chargeShoot || maintainVelocity){
@@ -58,9 +66,10 @@ public class Shooter {
                 }
             }
         } else {
-            if (!runPinwheel) {
+            if (!runPinwheel && !reverseFeederServo) {
                 feederservo.setPower(0.0);
             }
+
             flywheelMotor.setVelocity(0.0);
         }
     }
@@ -149,5 +158,11 @@ public class Shooter {
         return new Shooter.ChargeAndShoot(speed, maxTime);
     }
 
+    public void reverseFeederServo(boolean reverse) {
+        reverseFeederServo = reverse;
+    }
 
+    public double getFlyWheelMotorSpeed() {
+        return flywheelMotor.getVelocity();
+    }
 }

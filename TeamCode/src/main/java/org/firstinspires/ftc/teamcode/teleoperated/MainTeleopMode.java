@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.teleoperated;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.PoseVelocity2d;
 import com.acmerobotics.roadrunner.Vector2d;
@@ -19,6 +21,7 @@ public class MainTeleopMode extends OpMode {
     @Override
     public void init() {
         robot = new Robot(hardwareMap, new Pose2d(0,0,0));
+        telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
     }
 
     @Override
@@ -47,10 +50,13 @@ public class MainTeleopMode extends OpMode {
                 )
         );
 
+        telemetry.addData("Flywheel Speed:", shooter.getFlyWheelMotorSpeed());
+
 
         shooter.runPinwheel(gamepad1.y);
         shooter.setChargeShoot(gamepad1.right_trigger_pressed);
         shooter.setMaintainVelocity(gamepad1.right_bumper);
+        shooter.reverseFeederServo(gamepad1.a);
         collector.setcollectFloor(gamepad1.left_trigger_pressed);
         collector.setcollectFlower(gamepad1.left_bumper);
 
@@ -60,5 +66,6 @@ public class MainTeleopMode extends OpMode {
 
         shooter.OpModeUpdate();
         collector.OpModeUpdate();
+        telemetry.update();
     }
 }
